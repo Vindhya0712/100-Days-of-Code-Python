@@ -9,22 +9,12 @@ nr_letters = int(input("How many letters would you like in your password?\n"))
 nr_symbols = int(input(f"How many symbols would you like?\n"))
 nr_numbers = int(input(f"How many numbers would you like?\n"))
 
-password = []
-for i in range(nr_letters):
-    password.append(random.choice(letters))
+password_letters = [random.choice(letters) for a in range(nr_letters)]
+password_numbers = [random.choice(numbers) for b in range(nr_numbers)]
+password_symbols = [random.choice(symbols) for c in range(nr_symbols)]
 
-for i in range(nr_symbols):
-    password.append(random.choice(symbols))
+password_list = password_letters + password_numbers + password_symbols
+random.shuffle(password_list)
 
-for i in range(nr_numbers):
-    password.append(random.choice(numbers))
-
-# print(password)
-random.shuffle(password)
-# print(password)
-password_char = ""
-for i in password:
-    password_char += i
-    print(i, end= '')
-print("\n")
-print(f"Your password is: {password_char}")
+password = "".join(password_list)
+print(f"Your password is: {password}")
