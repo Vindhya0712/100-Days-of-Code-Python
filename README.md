@@ -18,7 +18,7 @@ for Software Engineering, AI and Machine Learning.
 
 ## Progress
 
-Current Progress: 28/100 Days Completed
+Current Progress: 29/100 Days Completed
 
 | Day    | Project Name                               | Status                                  |
 |--------|--------------------------------------------|-----------------------------------------|
@@ -50,7 +50,8 @@ Current Progress: 28/100 Days Completed
 | 26     | NATO Phonetic Alphabet Generator           | ✅ Completed                            |
 | 27     | Miles to Km Converter Widget               | ✅ Completed                            |
 | 28     | Pomodoro Timer App                         | ✅ Completed                            |
-| 29     | Coming Soon                                | ⌛                                      |
+| 29     | Password Manager App                       | ✅ Completed                            |
+| 30     | Coming Soon                                | ⌛                                      |
 
 ## Repository Structure
 
@@ -80,6 +81,7 @@ Day100-Capstone Project/
 * Pandas library
 * DataFrames and Series
 * Tkinter Module
+* Pyperclip Module
 
 ## Course
 
