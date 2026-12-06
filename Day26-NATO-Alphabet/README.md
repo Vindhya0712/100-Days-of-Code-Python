@@ -17,6 +17,7 @@ Output: ['Victor', 'India', 'November', 'Delta', 'Hotel', 'Yankee', 'Alfa']
 
 ## Concepts Learned
 * List Comprehension
+* Exception Handling
 * Dictionary Comprehension
 * iterrow() method
 * Dictionary traversal and manipulation
@@ -27,6 +28,10 @@ This project helped me understand list and dictionary comprehension, and how lis
 dictionaries to transform data consistently and efficiently
 
 It strengthened my understanding on the Pandas library too.
+
+I came back to this project a few days later and used the concepts learned under Exception Handling to refine my work.
+The code now prevents itself from crashing when the user enters something that's not in the English Alphabet in the input
+box. This taught me a new way to perform Input Validation.
 
 ## Note
 This project was completed as a part of Dr. Angela Yu's 100 Days of Code: The Complete Python Pro Bootcamp course
