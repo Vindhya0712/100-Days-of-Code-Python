@@ -1,4 +1,4 @@
-# Day 29 - Password Manager App
+# Day 29, 30 - Password Manager App
 Author: Vindhya Hasini
 
 ## Description
@@ -10,7 +10,7 @@ passwords, save website login credentials, and automatically copy generated pass
 | --------- | ----- | ------ |
 | main.py | Contains the code for the complete app | ✅ Completed |
 | game_assets | Folder that contains images of the app | ✅ Completed |
-| data.txt | A text file that stores the app data | ✅ Completed |
+| data.json | A json file that stores the app data | ✅ Completed |
 
 ## Concepts Learned
 * Tkinter GUI development
@@ -23,6 +23,8 @@ passwords, save website login credentials, and automatically copy generated pass
 * The random module
 * File Handling
 * String manipulation using join() method
+* JSON file handling with methods like dump(), load() and update()
+* Exception Handling
 
 ## Features
 * Random Password Generation
@@ -31,9 +33,11 @@ passwords, save website login credentials, and automatically copy generated pass
 * Confirmation Dialog
 * Local Data Storage in data.txt file
 * Automatic Clipboard Copy user Pyperclip module
+* Search functionality to retrieve stored credentials
+* Input Validation and Exception Handling to provide better UI
+* Interactive error and message boxes
 
 ## Future Upgrade Ideas
-* Implement a search functionality to retrieve stored credentials
 * Add password visibility controls
 * Introduce stronger password generation options
 * Improve data storage by implementing encryption
@@ -52,10 +56,14 @@ The Pyperclip module taught me how to implement copying to and pasting from the 
 List comprehension was particularly interesting as it helped me refactor multiple lines of code while making an older 
 project like password generation feel more concise and readable.
 
+I learnt about JSON file handling in the second version of this project. It helped me understand how much better and 
+effective JSON data is as compared to storing data in a text file. I got to explore on reading from, writing into and 
+updating data stored in a JSON file. I hope to use this knowledge in future projects, or upgrades of previous ones!
+
 ## Preview
 Startup Page:
 
-![App Startup Screen](game_assets/App%20Startup%20Screen.png)
+![App Startup Screen](game_assets/App%20Startup.png)
 
 
 Confirmation dialog for saving credentials:
@@ -66,6 +74,14 @@ Confirmation dialog for saving credentials:
 Warning dialog for input validation:
 
 ![Warning Dialog](game_assets/Warning%20Dialog.png)
+
+
+Successful retrieval of saved credentials:
+![Successful Password Retrieval](game_assets/Successful%20Search.png)
+
+
+Failed credential retrival:
+![Failed Credentail Retrieval](game_assets/Failed%20Search.png)
 
 ## Note
 This project was completed as a part of Dr. Angela Yu's 100 Days of Code: The Complete Python Pro Bootcamp.

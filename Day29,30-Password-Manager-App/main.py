@@ -1,7 +1,9 @@
+from json import JSONDecodeError
 from tkinter import *
 from tkinter import messagebox
 import random
 import pyperclip
+import json
 
 
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
@@ -32,21 +34,58 @@ def generate_password():
 def save_data():
     """Save all the data entered by the user, once the Add button is pressed. Make entries clear"""
     website = website_box.get()
-    email_userid = email_entry.get()
-    saved_password = password_entry.get()
+    email = email_entry.get()
+    password = password_entry.get()
+    new_data = {
+        website: {
+            "email": email,
+            "password": password
+        }
+    }
 
-    if website == "" or saved_password == "":
+    if website == "" or password == "":
         messagebox.showwarning(title="Oops!", message="Don't leave any fields empty! :)")
     else:
         is_ok = messagebox.askokcancel(title=website,
-                                       message=f"These are the details entered: \nEmail: {email_userid}\n"
-                                               f"Password: {saved_password}\nIs it ok to save?")
+                                       message=f"These are the details entered: \nEmail: {email}\n"
+                                               f"Password: {password}\nIs it ok to save?")
         if is_ok:
-            with open("data.txt", "a") as f:
-                f.write(f"{website} | {email_userid} | {saved_password} \n")
+            try:
+                with open("data.json", "r") as file:
+                    data = json.load(file)
+            except FileNotFoundError:
+                with open("data.json", "w") as file:
+                    json.dump(new_data, file, indent=4)
+            except JSONDecodeError:
+                data = {} #I was facing an error...the file exists, but there's nothing to read in the file. So this was
+                #fix on doing light researching
+            else:
+                data.update(new_data)
 
-            website_box.delete(0, END)
-            password_entry.delete(0, END)
+                with open("data.json", "w") as file:
+                    json.dump(data, file, indent=4)
+            finally:
+                website_box.delete(0, END)
+                password_entry.delete(0, END)
+
+
+#----------------------------------- FIND PASSWORD ---------------------------------------#
+
+
+def search_password():
+    website = website_box.get()
+    try:
+        with open("data.json", "r") as file:
+            data = json.load(file)
+    except FileNotFoundError:
+        messagebox.showinfo(title="Error", message="No Data File Found! :(")
+    else:
+        if website in data:
+            email = data[website]["email"]
+            password = data[website]["password"]
+            messagebox.showinfo(title=website, message=f"Email: {email}\nPassword: {password}")
+        else:
+            messagebox.showinfo(title="Error", message=f"Looks like you didn't save details for {website}!")
 
 
 # ---------------------------- UI SETUP ------------------------------- #
@@ -64,11 +103,11 @@ website_label = Label(text="Website:")
 website_label.grid(row=1, column=0)
 
 website_box = Entry(width=35)
-website_box.grid(row=1, column=1, columnspan=2, sticky="EW")
+website_box.grid(row=1, column=1)
 website_box.focus()
 
-email = Label(text="Email/Username:")
-email.grid(row=2, column=0)
+email_label = Label(text="Email/Username:")
+email_label.grid(row=2, column=0)
 
 email_entry = Entry(width=35)
 email_entry.grid(row=2, column=1, columnspan=2, sticky="EW")
@@ -85,5 +124,8 @@ generate_button.grid(row=3, column=2)
 
 add_button = Button(text="Add", width=36, command=save_data)
 add_button.grid(row=4, column=1, columnspan=2, sticky="EW")
+
+search_button = Button(text="Search", command=search_password)
+search_button.grid(row=1, column=2, sticky="EW")
 
 window.mainloop()
