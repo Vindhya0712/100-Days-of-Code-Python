@@ -18,7 +18,7 @@ for Software Engineering, AI and Machine Learning.
 
 ## Progress
 
-Current Progress: 29/100 Days Completed
+Current Progress: 30/100 Days Completed
 
 | Day    | Project Name                               | Status                                  |
 |--------|--------------------------------------------|-----------------------------------------|
@@ -50,8 +50,8 @@ Current Progress: 29/100 Days Completed
 | 26     | NATO Phonetic Alphabet Generator           | ✅ Completed                            |
 | 27     | Miles to Km Converter Widget               | ✅ Completed                            |
 | 28     | Pomodoro Timer App                         | ✅ Completed                            |
-| 29     | Password Manager App                       | ✅ Completed                            |
-| 30     | Coming Soon                                | ⌛                                      |
+| 29, 30 | Password Manager App                       | ✅ Completed                            |
+| 31     | Coming Soon                                | ⌛                                      |
 
 ## Repository Structure
 
